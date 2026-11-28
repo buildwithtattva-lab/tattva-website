@@ -16,6 +16,15 @@ const wall = [
   'IMG_3316_z7tj6n'
 ];
 
+// The phone hero: these photos cross-fade one after another (the grid above is desktop only).
+const phoneSlides = [
+  'IMG_3302_qpo4yy',
+  'IMG_9330_fphvzq',
+  'IMG20260618085005_bxgkn2',
+  'IMG-20260618-WA0054_avcoxb',
+  'WhatsApp_Image_2026-05-17_at_20.59.41_o2j09p'
+];
+
 export default function HomePage() {
   return (
     <>
@@ -25,7 +34,11 @@ export default function HomePage() {
             <img key={id} src={img(id, 'c_fill,g_auto:faces,w_720,h_900')} alt="" fetchPriority={i < 4 ? 'high' : 'auto'} />
           ))}
         </div>
-        <img className="hero__phone" src={img('IMG_3302_qpo4yy', 'c_fill,g_auto:faces,w_860,h_1000')} alt="Students with lanyards in a Tattva AI session at Srinidhi International School" />
+        <div className="hero__phone" role="img" aria-label="Photos from Tattva AI events: students at sessions, camps and recognition days">
+          {phoneSlides.map((id, i) => (
+            <img key={id} src={img(id, 'c_fill,g_auto:faces,w_860,h_1000')} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={{ '--i': i }} />
+          ))}
+        </div>
         <div className="wrap hero__inner">
           <div className="hero__box">
             <h1 id="hero-h">Hands-on AI events for students</h1>
