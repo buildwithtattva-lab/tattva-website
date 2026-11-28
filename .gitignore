@@ -5,3 +5,10 @@ dist/
 .DS_Store
 .playwright-cli/
 src/assets/bento/m8.mov
+
+# local design tooling and previews
+.taste-skill/
+.impeccable/
+preview/
+scripts/organize-cloudinary-events.mjs
+scripts/event-photo-map.json

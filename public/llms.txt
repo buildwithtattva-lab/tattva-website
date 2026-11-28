@@ -1,0 +1,13 @@
+# Tattva AI
+
+> Tattva AI (tattva.ai) runs hands-on AI events for school students in Hyderabad, India: AI hackathons, AI summer camps (on campus and online), online AI classes, and AI sessions and demos at schools. Students learn how AI works, build their own projects with the latest AI tools, and present them to be recognised. More than 1,000 students and 10+ partner schools so far.
+
+## Pages
+- [Home](https://tattva-ai.in/): what Tattva AI does, upcoming events, how an event runs
+- [Events](https://tattva-ai.in/events): upcoming AI hackathons and summer camps, and every past event with photos
+- [AI for schools](https://tattva-ai.in/schools): book an AI session, demo, summer camp or hackathon at a school in Hyderabad
+- [About](https://tattva-ai.in/about): the team
+- [Contact](https://tattva-ai.in/contact): WhatsApp, email team@tattva-ai.in, Instagram @tattvahq
+
+## Schools that have hosted Tattva AI
+Srinidhi International School, Sloka The School (Manikonda), Steps The School (Miyapur), St. Martin's High School.
