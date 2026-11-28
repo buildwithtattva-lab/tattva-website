@@ -6,23 +6,23 @@ export const siteUrl = 'https://tattva-ai.in';
 
 export const pages = {
   '/': {
-    title: 'Tattva AI: AI events, classes and hackathons for school students in Hyderabad',
+    title: 'Tattva AI | AI Events in Hyderabad',
     description: 'Tattva AI runs hands-on AI events for school students in Hyderabad: AI hackathons, AI summer camps, online AI classes and AI sessions for schools. Over 1,000 students so far.'
   },
   '/events': {
-    title: 'AI hackathons, summer camps and AI classes in Hyderabad | Tattva AI',
+    title: 'AI Hackathons and Summer Camps | Tattva AI',
     description: 'Upcoming AI hackathons, AI summer camps and online AI classes for school students in Hyderabad, plus photos from every past Tattva AI event.'
   },
   '/about': {
-    title: 'About Tattva AI: AI education for school students in Hyderabad',
+    title: 'About Us | Tattva AI',
     description: 'Meet the educators and technologists behind Tattva AI, the Hyderabad team teaching school students how AI works through hands-on events.'
   },
   '/schools': {
-    title: 'AI for schools in Hyderabad: sessions, camps and hackathons | Tattva AI',
+    title: 'AI for Schools in Hyderabad | Tattva AI',
     description: 'Bring AI to your school in Hyderabad. Tattva AI runs AI sessions, demos, summer camps and hackathons on campus, each ending with students presenting what they built.'
   },
   '/contact': {
-    title: 'Contact Tattva AI, Hyderabad',
+    title: 'Contact | Tattva AI',
     description: 'Register a student for a Tattva AI event or book an AI session for your school in Hyderabad, on WhatsApp or by email.'
   }
 };
@@ -55,7 +55,7 @@ export const metaFor = (pathname) => {
     const event = findEvent(pathname.split('/')[2]);
     if (event) {
       return {
-        title: `${event.title} | Tattva AI, Hyderabad`,
+        title: `${event.title} | Tattva AI`,
         description: `${event.summary} ${event.when}, ${event.venue}.`
       };
     }
