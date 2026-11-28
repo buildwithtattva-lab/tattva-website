@@ -1,55 +1,49 @@
 import { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import HomePage from './pages/HomePage';
-import ForSchoolsPage from './pages/ForSchoolsPage';
-import ForStudentsPage from './pages/ForStudentsPage';
-import FacultyTrainingPage from './pages/FacultyTrainingPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import ProjectsPage from './pages/ProjectsPage';
-import Footer from './components/Footer';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import SiteHeader from './components/SiteHeader';
+import Footer from './components/Footer';
+import DriftMark from './components/DriftMark';
 import Seo from './components/Seo';
-import './styles/globals.css';
+import HomePage from './pages/HomePage';
+import EventsPage from './pages/EventsPage';
+import EventPage from './pages/EventPage';
+import AboutPage from './pages/AboutPage';
+import SchoolsPage from './pages/SchoolsPage';
+import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
-
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [pathname]);
-
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 };
 
-const AppRoutes = () => {
-  const location = useLocation();
-
-  return (
-    <div className="route-shell" key={location.pathname}>
-      <Routes location={location}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/for-schools" element={<ForSchoolsPage />} />
-        <Route path="/for-students" element={<ForStudentsPage />} />
-        <Route path="/faculty-training" element={<FacultyTrainingPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-      </Routes>
-    </div>
-  );
-};
-
-function App() {
+export default function App() {
   return (
     <Router>
       <Seo />
       <ScrollToTop />
       <SiteHeader />
-      <AppRoutes />
+      <DriftMark />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/events/:slug" element={<EventPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/schools" element={<SchoolsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          {/* old addresses from the previous site */}
+          <Route path="/for-schools" element={<Navigate to="/schools" replace />} />
+          <Route path="/projects" element={<Navigate to="/events" replace />} />
+          <Route path="/for-students" element={<Navigate to="/events" replace />} />
+          <Route path="/faculty-training" element={<Navigate to="/schools" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
       <Footer />
     </Router>
   );
 }
-
-export default App;

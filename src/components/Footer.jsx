@@ -1,31 +1,49 @@
 import { Link } from 'react-router-dom';
-import styles from './Footer.module.css';
+import TattvaMark, { Arrow } from './TattvaMark';
+import { RevealText } from './RevealText';
+import { links } from '../content/site';
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  return <footer className={styles.footer}>
-    <div className={styles.panel}>
-      <div className={styles.topRow}>
-        <div className={styles.intro}>
-          <p>✦ Contact us</p>
-          <h2>Interested in working together, bringing AI learning to your institution, or simply learning more?</h2>
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-cta">
+          <div>
+            <RevealText text="Register for the next event" />
+            <p>Send us a WhatsApp message and we reply with the dates and the form.</p>
+          </div>
+          <Link className="btn btn--primary" to="/events">Register for an event<Arrow /></Link>
         </div>
-        <nav className={styles.links} aria-label="Footer navigation">
-          <Link to="/for-schools">For Schools</Link>
-          <Link to="/for-students">Programs</Link>
-          <Link to="/projects">Gallery</Link>
-          <Link to="/about">About</Link>
-        </nav>
-      </div>
-      <div className={styles.contact}><span>Contact Tattva at:</span><a href="mailto:team@tattva-ai.in">team@tattva-ai.in ↗</a></div>
-      <div className={styles.brandRow}>
-        <Link to="/" className={styles.brand}><img src="/assets/icons/updated logoo (1).png" alt="" /><span>tattva-ai</span></Link>
-        <div className={styles.socials}><a href="https://instagram.com/tattvahq" target="_blank" rel="noreferrer">Instagram</a><a href="https://wa.me/918886945890" target="_blank" rel="noreferrer">WhatsApp</a></div>
-      </div>
-      <div className={styles.legal}>© {currentYear} Tattva AI. All rights reserved.</div>
-    </div>
-  </footer>;
-};
 
-export default Footer;
+        <div className="footer-links">
+          <div>
+            <p>AI events for school students in Hyderabad.</p>
+            <p style={{ marginTop: 16 }}><a className="link" href={links.chat} target="_blank" rel="noreferrer">WhatsApp us<Arrow /></a></p>
+          </div>
+          <div>
+            <h3>Events</h3>
+            <ul>
+              <li><Link to="/events">Upcoming events</Link></li>
+              <li><Link to="/events#past">Past events</Link></li>
+              <li><Link to="/schools">For schools</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tattva</h3>
+            <ul>
+              <li><Link to="/about">About and team</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+              <li><a href={links.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="footer-word" aria-hidden="true"><TattvaMark />tattva.ai</p>
+        <div className="footer-legal">
+          <span>&copy; {new Date().getFullYear()} Tattva AI, Hyderabad</span>
+          <a href={links.email}>team@tattva-ai.in</a>
+        </div>
+      </div>
+    </footer>
+  );
+}

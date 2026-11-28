@@ -4,13 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/sync-event-photos.mjs",
     "build": "vite build",
     "preview": "vite preview",
-    "sync:gallery": "node scripts/sync-cloudinary-gallery.mjs"
+    "sync:photos": "node scripts/sync-event-photos.mjs",
+    "postbuild": "node scripts/prerender-meta.mjs"
   },
   "dependencies": {
-    "cloudinary": "^2.10.0",
-    "lucide-react": "^1.16.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.9.5"
