@@ -1,3 +1,4 @@
+import { RevealText } from '../components/RevealText';
 import { NumbersBand, Team, Voices } from '../components/sections';
 import { img } from '../lib/cld';
 
@@ -12,7 +13,7 @@ export default function AboutPage() {
         <div className="wrap split">
           <div>
             <div className="section-head">
-              <h2 id="why-h">Why we teach through events</h2>
+              <RevealText id="why-h" text="Why we teach through events" />
               <p>Students already use AI every day. At a Tattva event they find out how it works, make something of their own with AI tools, and show it to the class.</p>
             </div>
             <ul className="rows">

@@ -4,6 +4,7 @@ import SiteHeader from './components/SiteHeader';
 import Footer from './components/Footer';
 import DriftMark from './components/DriftMark';
 import Seo from './components/Seo';
+import Motion from './components/Motion';
 import HomePage from './pages/HomePage';
 import EventsPage from './pages/EventsPage';
 import EventPage from './pages/EventPage';
@@ -27,6 +28,7 @@ export default function App() {
       <ScrollToTop />
       <SiteHeader />
       <DriftMark />
+      <Motion />
       <main id="main">
         <Routes>
           <Route path="/" element={<HomePage />} />
