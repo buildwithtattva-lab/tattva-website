@@ -13,7 +13,7 @@ export function UpcomingEvents({ events, heading = 'Upcoming events' }) {
     return (
       <section className="section" id="upcoming" aria-labelledby="upcoming-h">
         <div className="wrap">
-          <div className="section-head"><h2 id="upcoming-h">{heading}</h2></div>
+          <div className="section-head"><RevealText id="upcoming-h" text={heading} /></div>
           <p className="empty">New dates are coming soon. <a className="link" href={links.chat} target="_blank" rel="noreferrer">Message us on WhatsApp</a> and we tell you first.</p>
         </div>
       </section>
@@ -23,7 +23,7 @@ export function UpcomingEvents({ events, heading = 'Upcoming events' }) {
     <section className="section" id="upcoming" aria-labelledby="upcoming-h">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="upcoming-h">{heading}</h2>
+          <RevealText id="upcoming-h" text={heading} />
           <p>Message us on WhatsApp to register. We send the dates, the venue and the form.</p>
         </div>
         <div className="peek">
@@ -108,7 +108,7 @@ export function HowItRuns() {
     <section className="section" id="how" aria-labelledby="how-h">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="how-h">How a Tattva event runs</h2>
+          <RevealText id="how-h" text="How a Tattva event runs" />
           <p>A camp runs over several days and a hackathon over two, but the path is the same.</p>
         </div>
         <ol className="flow" ref={ref}>
@@ -191,7 +191,7 @@ export function InstagramPosts() {
     <section className="section" aria-labelledby="ig-h">
       <div className="wrap">
         <div className="section-head section-head--row">
-          <div><h2 id="ig-h">Tattva on Instagram</h2><p>Reels and photos from our latest sessions and camps.</p></div>
+          <div><RevealText id="ig-h" text="Tattva on Instagram" /><p>Reels and photos from our latest sessions and camps.</p></div>
           <a className="link" href={links.instagram} target="_blank" rel="noreferrer">See @tattvahq on Instagram<Arrow /></a>
         </div>
         <div className="ig">
@@ -231,7 +231,7 @@ export function Team({ heading = 'The people behind Tattva', intro }) {
     <section className="section" aria-labelledby="team-h">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="team-h">{heading}</h2>
+          <RevealText id="team-h" text={heading} />
           {intro && <p>{intro}</p>}
         </div>
         <div className="team" style={{ '--n': team.length }}>
@@ -260,7 +260,7 @@ export function SchoolsOffer({ id }) {
       <div className="wrap split split--flip">
         <div>
           <div className="section-head">
-            <h2 id="schools-h">Tattva events at your school</h2>
+            <RevealText id="schools-h" text="Tattva events at your school" />
             <p>We bring AI sessions, demos, summer camps and hackathons to your campus, and end each one with students presenting their work. {partnerSchools.slice(0, -1).join(', ')} and {partnerSchools.at(-1)} have hosted us.</p>
           </div>
           <ul className="rows">
@@ -282,7 +282,7 @@ export function Questions() {
   return (
     <section className="section section--surface" aria-labelledby="faq-h">
       <div className="wrap">
-        <div className="section-head"><h2 id="faq-h">Questions parents and schools ask</h2></div>
+        <div className="section-head"><RevealText id="faq-h" text="Questions parents and schools ask" /></div>
         <div className="faq">
           {faqs.map((f, i) => (
             <details key={f.q} open={i === 0}>

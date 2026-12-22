@@ -48,10 +48,14 @@ export const team = [
   {
     name: 'Nagaprasad',
     image: crop('c_thumb,g_face,z_0.55,w_600,h_750', 'IMG_3316_z7tj6n')
+  },
+  {
+    name: 'Tejaswini',
+    image: '/team/tejaswini.jpg'
   }
 ];
 export const moreTeam = [
-  { names: 'Akanksha, Tejaswini and Manoj' },
+  { names: 'Akanksha and Manoj' },
   { names: 'Navtej and Hari', role: 'Photography, video editing and event coordination' }
 ];
 

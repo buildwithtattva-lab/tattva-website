@@ -1,3 +1,4 @@
+import { RevealText } from '../components/RevealText';
 import { HowItRuns, SchoolsOffer, EventCards } from '../components/sections';
 import { pastEvents } from '../content/events';
 
@@ -12,7 +13,7 @@ export default function SchoolsPage() {
       <HowItRuns />
       <section className="section section--surface" aria-labelledby="hosted-h">
         <div className="wrap">
-          <div className="section-head"><h2 id="hosted-h">Schools that have hosted us</h2></div>
+          <div className="section-head"><RevealText id="hosted-h" text="Schools that have hosted us" /></div>
           <EventCards events={pastEvents().filter((e) => e.venue !== 'Online')} />
         </div>
       </section>
