@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import DriftMark from './components/DriftMark';
 import Seo from './components/Seo';
 import Motion from './components/Motion';
+import { Analytics } from '@vercel/analytics/react';
 import HomePage from './pages/HomePage';
 import EventsPage from './pages/EventsPage';
 import EventPage from './pages/EventPage';
@@ -46,6 +47,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <Analytics />
     </Router>
   );
 }
