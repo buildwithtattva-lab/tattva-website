@@ -476,3 +476,7 @@ html.is-splash { overflow: hidden; }
   .drift { display: none; }
   .splash__word { font-size: 2.2rem; } .splash__mark { width: 3.2rem; height: 3.2rem; }
 }
+
+/* a poster as an event cover: the frame takes the poster's shape */
+.peek__photo.is-poster { min-height: 0; aspect-ratio: 1199 / 1312; align-self: start; width: min(100%, 30rem); justify-self: center; background: none; border-radius: var(--r-box); }
+.peek__photo img.is-contain { object-fit: cover; }
