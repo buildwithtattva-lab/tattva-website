@@ -29,7 +29,8 @@ export const events = [
     when: 'End of April 2027',
     venue: 'A partner school in Hyderabad, plus an online group',
     summary: 'Students learn how AI works and build their own projects with AI tools. Registration opens soon.',
-    cover: 'file2_jkjpqy',
+    cover: '/events/summer-camp-2027.jpg',
+    coverFit: 'contain',
     news: 'Registration opens shortly'
   },
   {

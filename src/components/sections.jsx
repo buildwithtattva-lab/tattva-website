@@ -52,11 +52,11 @@ export function UpcomingEvents({ events, heading = 'Upcoming events' }) {
               </a>
             </div>
           </div>
-          <div className="peek__photo">
+          <div className={`peek__photo${events[active].coverFit === 'contain' ? ' is-poster' : ''}`}>
             {events.map((event, i) => (
               <img
                 key={event.slug}
-                className={i === active ? 'is-on' : undefined}
+                className={[i === active ? 'is-on' : '', event.coverFit === 'contain' ? 'is-contain' : ''].join(' ').trim() || undefined}
                 src={img(event.cover, 'c_fill,g_auto:faces,w_1200,h_960')}
                 alt={i === active ? event.title : ''}
                 loading="lazy"
